@@ -1,4 +1,4 @@
-﻿#include "Ui.hpp"
+#include "Ui.hpp"
 
 #include "Config.hpp"
 #include "Patcher.hpp"
@@ -435,9 +435,9 @@ static void drawMiscTab(HWND hwnd, float dpiScale) {
                 currentPreset = i;
                 switch (currentPreset) {
                 case 0:
-                    g_config.baseColor = ImVec4(0.0196f, 0.2431f, 0.1059f, 1.0f);
-                    g_config.baseHover = ImVec4(0.0510f, 0.1922f, 0.0902f, 1.0f);
-                    g_config.baseActive = ImVec4(0.0353f, 0.2706f, 0.1020f, 1.0f);
+                    g_config.baseColor = ImVec4(0.1333f, 0.6627f, 0.2824f, 1.0f); // #22a948
+                    g_config.baseHover = ImVec4(0.1059f, 0.5608f, 0.2353f, 1.0f);
+                    g_config.baseActive = ImVec4(0.0863f, 0.4784f, 0.1961f, 1.0f);
                     break;
                 case 1:
                     g_config.baseColor = ImVec4(0.8f, 0.1f, 0.1f, 1.0f);

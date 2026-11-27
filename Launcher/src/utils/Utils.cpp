@@ -272,6 +272,8 @@ bool handleCLI() {
         std::string gamePath = cfg.doom_game_path;
         if (i + 1 < args.size() && !args[i + 1].empty() && args[i + 1][0] != '-')
             gamePath = args[++i];
+        if (gamePath.empty())
+            gamePath = DetectDOOMGamePath();
 
         if (gamePath.empty()) {
             logMsg("FAILED: no DOOM path provided or configured");
@@ -339,5 +341,32 @@ std::string GetLogPath() {
     GetModuleFileNameA(NULL, path, MAX_PATH);
     fs::path exePath(path);
     return (exePath.parent_path() / "LanSlayer_Launcher.log").string();
+}
+
+std::string DetectDOOMGamePath() {
+    char path[MAX_PATH];
+    DWORD len = GetModuleFileNameA(NULL, path, MAX_PATH);
+    if (len == 0 || len >= MAX_PATH)
+        return "";
+
+    std::error_code ec;
+    auto hasDoomExe = [&](const fs::path& dir) {
+        if (dir.empty() || !fs::is_directory(dir, ec))
+            return false;
+        return fs::is_regular_file(dir / "DOOMx64.exe", ec) ||
+               fs::is_regular_file(dir / "DOOMx64vk.exe", ec);
+    };
+
+    fs::path exeDir = fs::path(path).parent_path();
+    if (hasDoomExe(exeDir))
+        return exeDir.string();
+
+    if (exeDir.has_parent_path()) {
+        fs::path parentDir = exeDir.parent_path();
+        if (hasDoomExe(parentDir))
+            return parentDir.string();
+    }
+
+    return "";
 }
 } // namespace Utils

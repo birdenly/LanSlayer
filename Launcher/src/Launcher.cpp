@@ -1,4 +1,4 @@
-﻿#include "Launcher.hpp"
+#include "Launcher.hpp"
 
 #include "Renderer.hpp"
 #include "config/Config.hpp"
@@ -11,6 +11,8 @@ int Launcher::Run() {
         return 0;
 
     g_config = load_config(Utils::GetConfigPath());
+    if (g_config.doom_game_path.empty())
+        g_config.doom_game_path = Utils::DetectDOOMGamePath();
 
     Renderer::Run();
     return 0;

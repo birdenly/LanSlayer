@@ -21,9 +21,9 @@ struct Config {
     int net_forceStartMatchTimeLimit = 120;
     int net_peerTimeoutDuringLoadMS = 120000;
 
-    ImVec4 baseColor = ImVec4(0.0196f, 0.2431f, 0.1059f, 1.0f);
-    ImVec4 baseHover = ImVec4(0.0510f, 0.1922f, 0.0902f, 1.0f);
-    ImVec4 baseActive = ImVec4(0.0353f, 0.2706f, 0.1020f, 1.0f);
+    ImVec4 baseColor = ImVec4(0.1333f, 0.6627f, 0.2824f, 1.0f); // #22a948
+    ImVec4 baseHover = ImVec4(0.1059f, 0.5608f, 0.2353f, 1.0f);
+    ImVec4 baseActive = ImVec4(0.0863f, 0.4784f, 0.1961f, 1.0f);
 };
 
 Config load_config(const std::string& file);
