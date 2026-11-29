@@ -56,4 +56,5 @@ void remove(const std::string& path);
 std::string GetDOOMPatchesDir();
 std::string GetConfigPath();
 std::string GetLogPath();
+std::string DetectDOOMGamePath();
 } // namespace Utils

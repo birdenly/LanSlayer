@@ -15,6 +15,8 @@ void to_json(ordered_json& j, const Config& config) {
         {"xp_multiplier", config.xp_multiplier},
         {"unlock_all_enabled", config.unlock_all_enabled},
         {"snapmap_enabled", config.snapmap_enabled},
+        {"coop_campaign_enabled", config.coop_campaign_enabled},
+        {"coop_campaign_map", config.coop_campaign_map},
         {"skip_intro_enabled", config.skip_intro_enabled},
         {"net_peerTimeoutInSeconds", config.net_peerTimeoutInSeconds},
         {"net_peerTimeoutInSeconds_Lobby", config.net_peerTimeoutInSeconds_Lobby},
@@ -52,6 +54,10 @@ void from_json(const json& j, Config& config) {
         config.unlock_all_enabled = j["unlock_all_enabled"].get<bool>();
     if (j.contains("snapmap_enabled"))
         config.snapmap_enabled = j["snapmap_enabled"].get<bool>();
+    if (j.contains("coop_campaign_enabled"))
+        config.coop_campaign_enabled = j["coop_campaign_enabled"].get<bool>();
+    if (j.contains("coop_campaign_map"))
+        config.coop_campaign_map = j["coop_campaign_map"].get<std::string>();
     if (j.contains("skip_intro_enabled"))
         config.skip_intro_enabled = j["skip_intro_enabled"].get<bool>();
     if (j.contains("net_peerTimeoutInSeconds"))

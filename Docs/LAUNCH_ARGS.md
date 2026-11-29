@@ -24,13 +24,49 @@
 
 `+net_forceStartMatchTimeLimit 120` Maximum time (in seconds) before allowing a forced match start.
 
-`+com_logFile 2` Logs to `%USERPROFILE%\Saved Games\id Software\DOOM\base\qconsole.log`
+`+com_logFile 2` / `+logFile 2` Logs console output to `%USERPROFILE%\Saved Games\id Software\DOOM\base\qconsole.log` (use `+logFile 2` to ensure full console output is flushed immediately).
+
+`+logFileName <filename>` Overrides the default `qconsole.log` filename (useful when running multiple instances simultaneously).
 
 0: Disabled
 
 1: Writes logs to disk periodically or when the game closes.
 
 2: Writes each line immediately, ideal for diagnosing freezes and crashes.
+
+### Windowed & Display
+`+r_fullscreen 0` Runs the game in windowed mode (Note: DOOM 2016 does not recognize `+seta` on the command line; pass CVars directly with `+`).
+
+`+r_mode -1` Enables custom window dimensions (`+r_windowWidth` / `+r_windowHeight`).
+
+`+r_windowWidth <width>` Sets window width when `+r_mode -1` is active.
+
+`+r_windowHeight <height>` Sets window height when `+r_mode -1` is active.
+
+### Networking, Lobbies & Diagnostics
+`+connect_lobby <steam_lobby_id>` Connects directly to a specific 64-bit Steam Lobby ID on startup.
+
+`+gl_verifyMapSpawnCount 0` Disables the `Local Map Spawn Count didn't match remote Map Spawn Count` mismatch check (required for Co-op Campaign where the Host spawns server-only SP entities such as `GameChallenge` and `AIDirector`).
+
+`+net_outputLogInfo 2` Increases network/session diagnostic logging verbosity.
+
+`+net_debugSteamLobby 1` Logs detailed Steam Lobby backend events.
+
+`+net_debugBaseStates 1` Logs session state machine transitions.
+
+`+lobby_autoReady 1` Automatically marks the local player as ready in the lobby.
+
+`+lobby_emulatePrivateAsPublic 1` Emulates private lobbies as public for local/LAN discovery.
+
+`+lobby_enableInitialTeamAssignment 0` Disables automatic team rebalancing on match start.
+
+`+lobby_localUserInitialTeam <team>` Sets the initial team index for the local user (e.g., `4`).
+
+`+lobby_IntermissionSecMin <sec>` / `+lobby_IntermissionSecMax <sec>` Sets lobby intermission timer bounds in seconds.
+
+`+lobby_FinalCountdownSec <sec>` Sets lobby final countdown duration in seconds.
+
+`+lobby_MinPlayersToStartCountdown <n>` / `+lobby_MinPlayersToStartGame <n>` Sets minimum player counts required to start countdown and match.
 
 `+menu_allowPrivateMatch 1` Forces the Private Match option to remain enabled in the menu.
 

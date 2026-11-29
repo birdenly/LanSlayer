@@ -1,4 +1,4 @@
-﻿#include "Ui.hpp"
+#include "Ui.hpp"
 
 #include "Config.hpp"
 #include "Patcher.hpp"
@@ -187,8 +187,11 @@ static void drawLauncherTab(HWND hwnd, float dpiScale) {
     if (ImGui::Checkbox("UnlockAll", &g_config.unlock_all_enabled))
         save_config(g_config, Utils::GetConfigPath());
     ImGui::SameLine();
-    if (ImGui::Checkbox("SnapMap", &g_config.snapmap_enabled))
+    if (ImGui::Checkbox("SnapMap", &g_config.snapmap_enabled)) {
+        if (g_config.snapmap_enabled)
+            g_config.coop_campaign_enabled = false;
         save_config(g_config, Utils::GetConfigPath());
+    }
     ImGui::SameLine();
     if (ImGui::Checkbox("Skip Intro", &g_config.skip_intro_enabled))
         save_config(g_config, Utils::GetConfigPath());
@@ -196,6 +199,31 @@ static void drawLauncherTab(HWND hwnd, float dpiScale) {
     ImGui::TextDisabled("(?)");
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Skips startup videos");
+
+    ImGui::SetCursorPosX(centerOffset);
+    if (ImGui::Checkbox("Co-op Campaign (WIP)", &g_config.coop_campaign_enabled)) {
+        if (g_config.coop_campaign_enabled)
+            g_config.snapmap_enabled = false;
+        save_config(g_config, Utils::GetConfigPath());
+    }
+    ImGui::SameLine(0.0f, 10 * dpiScale);
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip(
+            "Experimental SP Co-op Campaign (incomplete).\n"
+            "Requires Co-op patched DOOMx64.exe (see Docs/COOP_CAMPAIGN_TEST.md).\n"
+            "Host launches with +map; Peer joins with +connect_lobby <id> in Custom Arguments.");
+
+    if (g_config.coop_campaign_enabled) {
+        ImGui::Dummy(ImVec2(0, 6 * dpiScale));
+        if (Utils::UI::CenteredInput("Co-op Map:", g_config.coop_campaign_map, centerOffset,
+                                     fieldWidth))
+            save_config(g_config, Utils::GetConfigPath());
+        ImGui::SetCursorPosX(centerOffset);
+        ImGui::TextColored(
+            ImVec4(1.0f, 0.7f, 0.2f, 1.0f),
+            "WIP: P2 spawns in-world; P1 currently gets stuck in black screen / in-game menu.");
+    }
 
     ImGui::BeginDisabled(!g_config.xp_multiplier_enabled);
     ImGui::SetCursorPosX(centerOffset);
@@ -435,9 +463,9 @@ static void drawMiscTab(HWND hwnd, float dpiScale) {
                 currentPreset = i;
                 switch (currentPreset) {
                 case 0:
-                    g_config.baseColor = ImVec4(0.0196f, 0.2431f, 0.1059f, 1.0f);
-                    g_config.baseHover = ImVec4(0.0510f, 0.1922f, 0.0902f, 1.0f);
-                    g_config.baseActive = ImVec4(0.0353f, 0.2706f, 0.1020f, 1.0f);
+                    g_config.baseColor = ImVec4(0.1333f, 0.6627f, 0.2824f, 1.0f); // #22a948
+                    g_config.baseHover = ImVec4(0.1059f, 0.5608f, 0.2353f, 1.0f);
+                    g_config.baseActive = ImVec4(0.0863f, 0.4784f, 0.1961f, 1.0f);
                     break;
                 case 1:
                     g_config.baseColor = ImVec4(0.8f, 0.1f, 0.1f, 1.0f);
