@@ -187,8 +187,11 @@ static void drawLauncherTab(HWND hwnd, float dpiScale) {
     if (ImGui::Checkbox("UnlockAll", &g_config.unlock_all_enabled))
         save_config(g_config, Utils::GetConfigPath());
     ImGui::SameLine();
-    if (ImGui::Checkbox("SnapMap", &g_config.snapmap_enabled))
+    if (ImGui::Checkbox("SnapMap", &g_config.snapmap_enabled)) {
+        if (g_config.snapmap_enabled)
+            g_config.coop_campaign_enabled = false;
         save_config(g_config, Utils::GetConfigPath());
+    }
     ImGui::SameLine();
     if (ImGui::Checkbox("Skip Intro", &g_config.skip_intro_enabled))
         save_config(g_config, Utils::GetConfigPath());
@@ -196,6 +199,31 @@ static void drawLauncherTab(HWND hwnd, float dpiScale) {
     ImGui::TextDisabled("(?)");
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Skips startup videos");
+
+    ImGui::SetCursorPosX(centerOffset);
+    if (ImGui::Checkbox("Co-op Campaign (WIP)", &g_config.coop_campaign_enabled)) {
+        if (g_config.coop_campaign_enabled)
+            g_config.snapmap_enabled = false;
+        save_config(g_config, Utils::GetConfigPath());
+    }
+    ImGui::SameLine(0.0f, 10 * dpiScale);
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip(
+            "Experimental SP Co-op Campaign (incomplete).\n"
+            "Requires Co-op patched DOOMx64.exe (see Docs/COOP_CAMPAIGN_TEST.md).\n"
+            "Host launches with +map; Peer joins with +connect_lobby <id> in Custom Arguments.");
+
+    if (g_config.coop_campaign_enabled) {
+        ImGui::Dummy(ImVec2(0, 6 * dpiScale));
+        if (Utils::UI::CenteredInput("Co-op Map:", g_config.coop_campaign_map, centerOffset,
+                                     fieldWidth))
+            save_config(g_config, Utils::GetConfigPath());
+        ImGui::SetCursorPosX(centerOffset);
+        ImGui::TextColored(
+            ImVec4(1.0f, 0.7f, 0.2f, 1.0f),
+            "WIP: P2 spawns in-world; P1 currently gets stuck in black screen / in-game menu.");
+    }
 
     ImGui::BeginDisabled(!g_config.xp_multiplier_enabled);
     ImGui::SetCursorPosX(centerOffset);

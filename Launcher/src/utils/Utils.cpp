@@ -128,6 +128,17 @@ std::string BuildArgs(const Config& cfg) {
         if (!args.empty())
             args += ' ';
         args += "+com_gameMode 1 +com_gameType 1";
+    } else if (cfg.coop_campaign_enabled) {
+        if (!args.empty())
+            args += ' ';
+        args += "+lobby_autoReady 1 +lobby_emulatePrivateAsPublic 1 "
+                "+lobby_enableInitialTeamAssignment 0 +lobby_localUserInitialTeam 4 "
+                "+gl_verifyMapSpawnCount 0";
+        if (cfg.custom_args.find("+connect_lobby") == std::string::npos &&
+            !cfg.coop_campaign_map.empty()) {
+            args += " +map ";
+            args += cfg.coop_campaign_map;
+        }
     }
     if (cfg.xp_multiplier_enabled) {
         if (!args.empty())

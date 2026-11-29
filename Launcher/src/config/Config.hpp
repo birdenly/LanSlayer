@@ -12,6 +12,8 @@ struct Config {
     float xp_multiplier = 1.0f;
     bool unlock_all_enabled = false;
     bool snapmap_enabled = false;
+    bool coop_campaign_enabled = false;
+    std::string coop_campaign_map = "game/sp/resource_ops/resource_ops";
     bool skip_intro_enabled = true;
 
     int net_peerTimeoutInSeconds = 120;
